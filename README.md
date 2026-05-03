@@ -1,56 +1,49 @@
+# DuckDB Parquet Data Pipeline
 
-# Week 1 — Pipeline Mínimo Viável (CSV → Parquet + DuckDB)
+Minimal data engineering pipeline using CSV, Parquet, DuckDB and SQL benchmarks.
 
-> Starter gerado em 2025-08-19.
+PT-BR: pipeline simples para demonstrar conversao de dados, consultas SQL locais e comparacao CSV vs Parquet.
 
-## Objetivos
-1. Comparar desempenho e tamanho entre CSV e Parquet.
-2. Criar um pipeline mínimo em Python que:
-   - lê dados brutos (`data/raw/`),
-   - faz limpeza básica,
-   - grava Parquet particionado por ano/mês em `data/curated/`,
-   - gera um dicionário de dados em `docs/data_dictionary.md`,
-   - consulta com DuckDB (SQL) e mede tempos.
+## Overview
 
-## Como usar
-1. Crie e ative o ambiente:
-   ```bash
-   make setup
-   ```
-2. Coloque um ou mais arquivos CSV de um mesmo esquema em `data/raw/` (ex: `yellow_tripdata_2019-01.csv`).
-3. Rode o pipeline:
-   ```bash
-   make run
-   ```
-4. Gere apenas o dicionário de dados (opcional):
-   ```bash
-   make dict
-   ```
-5. Execute as consultas SQL de exemplo:
-   ```bash
-   duckdb -noheader -cmd ".read sql/queries.sql"
-   ```
+This project demonstrates a small but professional data engineering workflow: ingest CSV data, convert it to Parquet, query it with DuckDB and collect basic performance/size metrics.
 
-## Métricas a coletar para o relatório (adicione no README ao final)
-- Tamanho de disco CSV vs Parquet.
-- Tempo de read (CSV) vs read (Parquet) no DuckDB.
-- Tempo das 3 queries de exemplo (em `sql/queries.sql`) para cada formato.
-- *Insights* (ex.: cardinalidade, nulos, distribuições).
+## Stack
 
-## Estrutura
+- Python
+- DuckDB
+- Parquet
+- SQL
+- Makefile automation
+
+## Architecture
+
+- `src/` contains pipeline code.
+- `sql/` contains query examples.
+- `data/` stores local sample data and generated outputs.
+- `docs/` captures notes and benchmark results.
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+make
 ```
-.
-├── data
-│   ├── curated/   # Parquet particionado
-│   ├── gold/      # Agregações finais (se usar)
-│   └── raw/       # Solte seus CSVs aqui
-├── docs/
-│   └── data_dictionary.md
-├── sql/
-│   └── queries.sql
-├── src/
-│   └── etl_minimo.py
-├── .gitignore
-├── Makefile
-└── requirements.txt
-```
+
+## Usage
+
+Run the pipeline, compare CSV and Parquet outputs, and execute the DuckDB SQL queries to collect metrics.
+
+## Project Status
+
+`active` / `portfolio`
+
+This is a primary portfolio project for data engineering fundamentals and reproducible local analytics.
+
+## Roadmap
+
+- Add benchmark summary table.
+- Add automated validation for output files.
+- Add a small data-quality report.
